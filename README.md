@@ -67,4 +67,4 @@ For 100K users, we cannot send the entire list over a Flow.
 ## 🚀 How to Run
 1. Sync Gradle.
 2. Run the `app` module on an emulator or physical device.
-3. You will see 10 users with scores updating randomly. Updated users will flash yellow and slightly scale up.
+3. You will see 23 users with scores updating randomly. Updated users will flash yellow and slightly scale up.
