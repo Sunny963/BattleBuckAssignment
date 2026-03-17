@@ -3,11 +3,11 @@ package com.app.battlebuckassignment.feature_leaderboard.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.app.battlebuckassignment.core_engine.domain.api.GameEngine
-import com.app.battlebuckassignment.feature_leaderboard.domain.model.LeaderboardEntry
 import com.app.battlebuckassignment.feature_leaderboard.domain.usecase.GetLeaderboardUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
@@ -17,11 +17,20 @@ class LeaderboardViewModel @Inject constructor(
     getLeaderboardUseCase: GetLeaderboardUseCase
 ) : ViewModel() {
 
-    val leaderboardState: StateFlow<List<LeaderboardEntry>> = getLeaderboardUseCase()
+    val uiState: StateFlow<LeaderboardUiState> = getLeaderboardUseCase()
+        .map { entries ->
+            // In a real app, you'd find the actual user's rank/score
+            // For now, we'll simulate it or use a placeholder
+            LeaderboardUiState(
+                leaderboard = entries,
+                currentUserRank = "718th",
+                currentUserScore = "2100"
+            )
+        }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
+            initialValue = LeaderboardUiState()
         )
 
     init {
